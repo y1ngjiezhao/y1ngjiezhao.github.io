@@ -79,6 +79,27 @@ nav {
   text-decoration:none;
   white-space:nowrap
 }
+/* Split the i/j glyph in the gap between its dot and stem. */
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  @media (forced-colors:none) {
+    .tittle {
+      display:inline-block;
+      line-height:1;
+      background:linear-gradient(var(--dot-color) .32em,var(--text) .32em);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent
+    }
+    .tittle:nth-child(1) { --dot-color:#e63842 }
+    .tittle:nth-child(2) {
+      --dot-color:#3478ef;
+      /* Leave room for the j descender without shifting the letters. */
+      padding:0 0 .25em .2em;
+      margin:0 0 -.25em -.2em
+    }
+    .tittle:nth-child(3) { --dot-color:#16a363 }
+  }
+}
 .brand-dot {
   color:var(--accent)
 }
@@ -322,6 +343,17 @@ footer a {
   background:var(--soft);
   text-decoration:underline
 }
+.experience-page a {
+  text-decoration:none
+}
+.experience-page .nav-links a[aria-current=page] {
+  color:var(--accent);
+  font-weight:600;
+  text-decoration:none
+}
+.experience-list a:hover,.experience-page footer a:hover {
+  color:var(--text)
+}
 .experience-list li {
   display:grid;
   grid-template-columns:72px minmax(0,1fr);
@@ -491,12 +523,14 @@ footer > a, .footer-main > a { display:inline-flex; align-items:center; min-heig
 .academic-role { margin:0 0 2px; font-size:17px; }
 .academic-affiliation { color:var(--muted); margin:0; font-size:15px; }
 .about-contact { margin-top:16px; }
-.academic-email { font-size:14px; text-decoration:none; overflow-wrap:anywhere; }
+.contact-links { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 10px; font-size:14px; color:var(--muted); }
+.contact-links a { text-decoration:none; overflow-wrap:anywhere; }
+.contact-links a:hover { text-decoration:underline; }
 .about-contact address { margin-top:8px; font-size:14px; font-style:normal; line-height:1.7; color:var(--muted); }
 .profile-photo { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .landscape { margin:0; min-width:0; }
 .landscape img { display:block; width:100%; aspect-ratio:188 / 125; height:auto; object-fit:cover; border-radius:4px; }
-.landscape figcaption { margin-top:10px; font-size:12px; color:var(--muted); line-height:1.7; }
+.landscape figcaption { margin-top:10px; text-align:center; font-size:12px; color:var(--muted); line-height:1.7; }
 .landscape figcaption a { color:inherit; }
 @media(max-width:800px) {
   .about-header { grid-template-columns:minmax(0,1fr); gap:26px; align-items:start; }
