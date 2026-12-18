@@ -73,6 +73,7 @@ nav {
   gap:24px
 }
 .brand {
+  --link-color:var(--text);
   font-size:21px;
   font-weight:650;
   letter-spacing:-.7px;
@@ -99,6 +100,9 @@ nav {
     .tittle:nth-child(3) { --dot-color:#3478ef }
   }
 }
+.brand-dot {
+  color:var(--accent)
+}
 .nav-controls {
   display:flex;
   align-items:center;
@@ -113,11 +117,18 @@ nav {
   padding:0
 }
 .nav-links a {
+  --link-color:var(--muted);
   font-size:14px;
   padding-block:12px
 }
+.nav-links a:hover,.nav-links a[aria-current=page] {
+  --link-color:var(--text)
+}
 .nav-links a[aria-current=page] {
-  font-weight:600
+  text-decoration:underline;
+  text-decoration-color:var(--accent);
+  text-decoration-thickness:2px;
+  text-underline-offset:10px
 }
 .theme-button {
   display:grid;
@@ -211,6 +222,17 @@ footer {
   border-top:1px solid var(--line);
   font-size:12px;
   color:var(--muted)
+}
+footer a {
+  color:var(--muted);
+  text-decoration:underline;
+  text-underline-offset:4px
+}
+.experience-page footer a {
+  text-decoration:none
+}
+.experience-page footer a:hover {
+  color:var(--text)
 }
 .content-section {
   display:grid;
@@ -467,7 +489,8 @@ footer {
 footer { align-items:center; }
 .footer-identity { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; min-width:0; max-width:100%; }
 .profile-links { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:0; max-width:100%; }
-.profile-links a { display:inline-flex; align-items:center; justify-content:center; flex:0 0 20px; width:20px; height:20px; min-height:0; padding:0; border:1px solid var(--line); border-radius:50%; line-height:1; }
+.profile-links a { display:inline-flex; align-items:center; justify-content:center; flex:0 0 20px; width:20px; height:20px; min-height:0; padding:0; border:1px solid var(--line); border-radius:50%; text-decoration:none; line-height:1; }
+.profile-links a:hover { color:var(--accent); background:var(--soft); }
 .profile-icon { display:block; width:12px; height:12px; background:currentColor; -webkit-mask:var(--icon) center / contain no-repeat; mask:var(--icon) center / contain no-repeat; }
 .icon-google-scholar { --icon:url('./icons/google-scholar.svg'); }
 .icon-orcid { --icon:url('./icons/orcid.svg'); }
