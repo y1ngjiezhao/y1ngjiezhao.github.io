@@ -92,12 +92,12 @@ nav {
     }
     .tittle:nth-child(1) { --dot-color:#e63842 }
     .tittle:nth-child(2) {
-      --dot-color:#3478ef;
+      --dot-color:#16a363;
       /* Leave room for the j descender without shifting the letters. */
       padding:0 0 .25em .2em;
       margin:0 0 -.25em -.2em
     }
-    .tittle:nth-child(3) { --dot-color:#16a363 }
+    .tittle:nth-child(3) { --dot-color:#3478ef }
   }
 }
 .brand-dot {
